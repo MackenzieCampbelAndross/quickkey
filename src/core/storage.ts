@@ -28,11 +28,32 @@ const STORAGE_KEYS = {
   CUSTOM_COMMANDS: 'quickkey_custom_commands_v1'
 };
 
+const memoryStore = new Map<string, string>();
+
+function getStoreItem(key: string): string | null {
+  if (typeof localStorage !== 'undefined') {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return memoryStore.get(key) || null;
+    }
+  }
+  return memoryStore.get(key) || null;
+}
+
+function setStoreItem(key: string, value: string): void {
+  if (typeof localStorage !== 'undefined') {
+    try {
+      localStorage.setItem(key, value);
+    } catch {}
+  }
+  memoryStore.set(key, value);
+}
+
 export class StorageService {
   static getSettings(): AppSettings {
-    if (typeof localStorage === 'undefined') return DEFAULT_SETTINGS;
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+      const raw = getStoreItem(STORAGE_KEYS.SETTINGS);
       if (!raw) return DEFAULT_SETTINGS;
       return { ...DEFAULT_SETTINGS, ...jsonParse(raw) };
     } catch {
@@ -43,16 +64,13 @@ export class StorageService {
   static saveSettings(settings: Partial<AppSettings>): AppSettings {
     const current = this.getSettings();
     const updated = { ...current, ...settings };
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(updated));
-    }
+    setStoreItem(STORAGE_KEYS.SETTINGS, JSON.stringify(updated));
     return updated;
   }
 
   static getFavorites(): string[] {
-    if (typeof localStorage === 'undefined') return [];
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.FAVORITES);
+      const raw = getStoreItem(STORAGE_KEYS.FAVORITES);
       return raw ? jsonParse(raw) : [];
     } catch {
       return [];
@@ -68,16 +86,13 @@ export class StorageService {
       favorites.add(itemId);
       isFav = true;
     }
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(Array.from(favorites)));
-    }
+    setStoreItem(STORAGE_KEYS.FAVORITES, JSON.stringify(Array.from(favorites)));
     return isFav;
   }
 
   static getUsageMetrics(): Record<string, { count: number; lastUsed: number }> {
-    if (typeof localStorage === 'undefined') return {};
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.USAGE_METRICS);
+      const raw = getStoreItem(STORAGE_KEYS.USAGE_METRICS);
       return raw ? jsonParse(raw) : {};
     } catch {
       return {};
@@ -91,15 +106,12 @@ export class StorageService {
       count: current.count + 1,
       lastUsed: Date.now()
     };
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.USAGE_METRICS, JSON.stringify(metrics));
-    }
+    setStoreItem(STORAGE_KEYS.USAGE_METRICS, JSON.stringify(metrics));
   }
 
   static getCustomCommands(): CustomCommand[] {
-    if (typeof localStorage === 'undefined') return [];
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_COMMANDS);
+      const raw = getStoreItem(STORAGE_KEYS.CUSTOM_COMMANDS);
       return raw ? jsonParse(raw) : [];
     } catch {
       return [];
@@ -107,9 +119,7 @@ export class StorageService {
   }
 
   static saveCustomCommands(commands: CustomCommand[]): void {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.CUSTOM_COMMANDS, JSON.stringify(commands));
-    }
+    setStoreItem(STORAGE_KEYS.CUSTOM_COMMANDS, JSON.stringify(commands));
   }
 }
 
