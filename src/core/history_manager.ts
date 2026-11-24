@@ -12,14 +12,17 @@ export interface HistoryEntry {
 export class HistoryManager {
   private static MAX_ENTRIES = 50;
   private static STORAGE_KEY = 'quickkey_query_history_v1';
+  private static memoryFallback: HistoryEntry[] = [];
 
   static getHistory(): HistoryEntry[] {
-    if (typeof localStorage === 'undefined') return [];
+    if (typeof localStorage === 'undefined') {
+      return [...this.memoryFallback];
+    }
     try {
       const raw = localStorage.getItem(this.STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
+      return raw ? JSON.parse(raw) : [...this.memoryFallback];
     } catch {
-      return [];
+      return [...this.memoryFallback];
     }
   }
 
@@ -42,12 +45,14 @@ export class HistoryManager {
       history = history.slice(0, this.MAX_ENTRIES);
     }
 
+    this.memoryFallback = [...history];
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(this.STORAGE_KEY, JSON.stringify(history));
     }
   }
 
   static clearHistory(): void {
+    this.memoryFallback = [];
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(this.STORAGE_KEY);
     }
