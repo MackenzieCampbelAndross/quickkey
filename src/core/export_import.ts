@@ -7,6 +7,7 @@ import { AppSettings, CustomCommand } from '../types';
 import { StorageService } from './storage';
 
 export interface QuickKeyBackup {
+  app: string;
   version: string;
   exportedAt: number;
   settings: AppSettings;
@@ -17,6 +18,7 @@ export interface QuickKeyBackup {
 export class ExportImportService {
   static createBackup(): QuickKeyBackup {
     return {
+      app: 'quickkey',
       version: '1.0',
       exportedAt: Date.now(),
       settings: StorageService.getSettings(),
