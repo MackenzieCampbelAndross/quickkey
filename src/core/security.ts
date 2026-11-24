@@ -4,7 +4,6 @@
  */
 
 export class SecurityGuard {
-  private static DANGEROUS_SHELL_CHARS = /[;&|`$><!\\]/;
   private static ALLOWED_URL_SCHEMES = ['http:', 'https:', 'mailto:', 'ms-settings:'];
 
   /**

@@ -15,7 +15,6 @@ export interface DiscoveredApp {
 }
 
 export class AppDiscoveryEngine {
-  private static CACHE_KEY = 'quickkey_cached_apps_v1';
   private static appsCache: DiscoveredApp[] = [];
 
   static getBuiltInApps(): DiscoveredApp[] {

@@ -10,7 +10,6 @@ import { searchFilter } from '../core/fuzzy_search';
 import { Calculator } from '../core/calculator';
 import { RankingEngine } from '../core/ranking';
 import { StorageService } from '../core/storage';
-import { ShortcutsManager } from '../core/shortcuts';
 
 interface CommandPaletteProps {
   initialItems: CommandItem[];
