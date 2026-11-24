@@ -9,7 +9,7 @@ describe('PerformanceBenchmark', () => {
   });
 
   it('completes fuzzy search over 5,000 items well within 50ms budget', () => {
-    const res = PerformanceBenchmark.benchmarkSearch(5000, 'code_serv');
+    const res = PerformanceBenchmark.benchmarkSearch(5000, 'Code_Main');
     expect(res.passed).toBe(true);
     expect(res.matchesFound).toBeGreaterThan(0);
   });

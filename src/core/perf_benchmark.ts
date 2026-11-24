@@ -3,7 +3,7 @@
  * Validates search throughput, latency constraints, and memory allocations.
  */
 
-import { fuzzyMatch, searchFilter } from './fuzzy_search';
+import { searchFilter } from './fuzzy_search';
 
 export class PerformanceBenchmark {
   static generateSyntheticDataset(count: number = 5000): Array<{ id: string; title: string; keywords: string[] }> {
@@ -28,7 +28,7 @@ export class PerformanceBenchmark {
     return items;
   }
 
-  static benchmarkSearch(itemCount: number = 5000, query: string = 'proj_eng'): { durationMs: number; matchesFound: number; passed: boolean } {
+  static benchmarkSearch(itemCount: number = 5000, query: string = 'Code_Main'): { durationMs: number; matchesFound: number; passed: boolean } {
     const items = this.generateSyntheticDataset(itemCount);
     const start = performance.now();
     const results = searchFilter(items, query, (i) => [i.title, ...i.keywords]);
